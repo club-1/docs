@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   all:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     env:
       SPHINXOPTS: --color
     steps:
@@ -55,10 +55,10 @@ jobs:
       - name: Restore LuaTex cache
         uses: actions/cache@v4
         with:
-          path: ~/.texlive2021
-          key: ${{ runner.os }}-texlive2021-${{ hashFiles('.github/workflows/deploy.yml') }}
+          path: ~/.texlive2025
+          key: ${{ runner.os }}-texlive2025-${{ hashFiles('.github/workflows/deploy.yml') }}
           restore-keys: |
-            ${{ runner.os }}-texlive2021-
+            ${{ runner.os }}-texlive2025-
       - name: Make all
         run: make all
       - name: Install RSA key
